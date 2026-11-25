@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Opportunity {
+  id                   String    @id @default(cuid())
+  company              String
+  role                 String
+  packageLpa           Float?
+  packageText          String?
+  eligibleBranches     String    @default("[]") // JSON array of branch codes e.g. ["CSE","IT","ECE"]
+  minCgpa              Float?
+  maxBacklogs          Int?
+  registrationDeadline DateTime?
+  driveDate            DateTime?
+  location             String?
+  applyLink            String?
+  summary              String?
+  rawEmail             String?
+  status               String    @default("PUBLISHED") // "DRAFT" | "PUBLISHED"
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
